@@ -126,19 +126,87 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 /* El cambio de modo se abre en círculo desde el botón (js/main.js) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
+/* Cinta animada bajo el encabezado */
+.cinta { overflow: hidden; background: #8c0c12; color: var(--oro-claro); border-bottom: 1px solid #000; }
+.cinta-pista { display: flex; width: max-content; animation: cinta 40s linear infinite; }
+.cinta:hover .cinta-pista { animation-play-state: paused; }
+.cinta-grupo { display: flex; }
+.cinta span {
+  padding: .5rem 0 .5rem 1.4rem;
+  font: italic 800 .95rem/1.25 "Kanit", sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cinta span::after { content: "\2605"; margin-left: 1.4rem; color: var(--oro); }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
 /* Portada: elegir número */
 .portada {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
   align-items: center;
   gap: clamp(2rem, 5vw, 4.5rem);
-  min-height: calc(100svh - 5rem);
+  min-height: calc(100svh - 7.25rem);
   padding-block: 1.75rem;
 }
 .portada h1 { font-size: clamp(2.7rem, 5.2vw, 4.4rem); }
 .portada h1 span { display: block; color: var(--oro-texto); }
 .apuesta p { max-width: 27rem; margin: 1rem 0 1.5rem; font-size: 1.15rem; color: var(--texto-suave); }
 .apuesta p.estado { min-height: 3.2em; margin: 1rem 0 0; font-size: .95rem; }
+
+/* Premio de hoy y cuenta regresiva (js/main.js) */
+.premio {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+  margin-bottom: 1.5rem;
+  padding: .75rem;
+  border: 1px solid var(--linea);
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, rgb(226 171 63 / .18), transparent 65%), var(--carbon);
+}
+.premio-foto {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: .9rem;
+  background: radial-gradient(circle, #4a3812, #000 75%);
+}
+.premio-foto img { width: 100%; height: 100%; object-fit: cover; }
+.premio-foto svg {
+  width: 2.75rem;
+  fill: none;
+  stroke: var(--oro-claro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: bote 2.4s ease-in-out infinite;
+}
+@keyframes bote { 50% { transform: translateY(-4px) rotate(-6deg); } }
+.premio-titulo { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--oro-texto); }
+.premio-nombre { font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+.conteo { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: .5rem; }
+.reloj { display: flex; gap: .3rem; }
+.reloj span {
+  display: flex;
+  align-items: baseline;
+  gap: .15rem;
+  padding: .1rem .45rem;
+  border: 1px solid var(--oro);
+  border-radius: .45rem;
+  background: linear-gradient(#000, #2b2110 50%, #000);
+}
+.reloj b { min-width: 1.5ch; font: italic 800 1.3rem/1.2 "Kanit", sans-serif; text-align: center; color: var(--oro-claro); }
+.reloj small { font-size: .7rem; color: #bdb39f; }
+.conteo-texto { font-size: .9rem; color: var(--texto-suave); }
+.conteo.en-vivo .reloj { display: none; }
+.conteo.en-vivo .conteo-texto { font-size: 1rem; font-weight: 600; color: var(--oro-texto); animation: latido 1.2s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .5; } }
 
 .suerte { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
 .rodillos { display: flex; gap: .5rem; font-size: clamp(6rem, 10vw, 8.5rem); }
@@ -160,6 +228,10 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   transition: transform 1.1s cubic-bezier(.15, .85, .25, 1);
 }
 .rodillos div + div span { transition-duration: 1.6s; }
+/* Celebración cuando paran los rodillos (js/main.js) */
+.rodillos.gana div { animation: gana .9s ease-out; }
+@keyframes gana { 30% { box-shadow: 0 0 0 4px var(--oro-claro), 0 0 2.5rem .5rem var(--oro); } }
+.chispa { position: fixed; z-index: 30; border-radius: 2px; pointer-events: none; }
 .rodillos i { display: block; height: 1em; font-style: inherit; }
 
 /* La luz del tablero sigue al cursor con --x y --y (js/main.js) */
@@ -196,7 +268,9 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   box-shadow: 0 0 0 3px #000;
   position: relative;
   z-index: 1;
+  animation: resplandor 1.6s ease-in-out infinite;
 }
+@keyframes resplandor { 50% { box-shadow: 0 0 0 3px #000, 0 0 1.4rem .3rem var(--oro-claro); } }
 .tablero input:focus-visible + span { outline: 3px solid var(--texto); outline-offset: 2px; }
 .tablero .onda { animation: onda .5s ease-out var(--retraso) both; }
 @keyframes onda {
@@ -329,6 +403,8 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   .encabezado .contenedor { gap: .6rem; }
   .menu { gap: .5rem; font-size: .8rem; }
   .suerte { gap: .75rem; }
+  .premio { gap: .75rem; }
+  .premio-foto { width: 4.5rem; }
   .suerte .boton { padding-inline: .9rem; }
   .rodillos { font-size: 5.25rem; }
 }

@@ -14,6 +14,16 @@ const REDES = {
 // Los espacios sin video muestran "Video próximamente".
 const VIDEOS = [];
 
+// Premio del día. DATOS DE EJEMPLO: reemplázalos por los reales.
+// foto: ruta de la imagen, por ejemplo "Images/premio.webp".
+// Mientras esté vacía se muestra un ícono de regalo.
+// hora: hora del sorteo en formato de 24 horas, hora de Colombia.
+const PREMIO = {
+  nombre: "AirPods Pro (2.ª generación)",
+  foto: "",
+  hora: "20:00",
+};
+
 // ---------------------------------------------------------------
 
 document.querySelectorAll("[data-red]").forEach((boton) => {
@@ -50,6 +60,52 @@ espacios.forEach((panel) => {
   panel.addEventListener("focusin", activar);
 });
 espacios[2].classList.add("activo");
+
+// ---------------------------------------------------------------
+// Premio de hoy y cuenta regresiva
+// ---------------------------------------------------------------
+document.querySelector("#premio-nombre").textContent = PREMIO.nombre;
+if (PREMIO.foto) {
+  const foto = new Image();
+  foto.src = PREMIO.foto;
+  foto.alt = PREMIO.nombre;
+  document.querySelector("#premio-foto").replaceChildren(foto);
+}
+
+const COLOMBIA = -5 * 3600e3; // UTC-5 todo el año
+const EN_VIVO = 3600e3; // durante una hora después de la hora se anuncia el sorteo
+const [horaSorteo, minutoSorteo] = PREMIO.hora.split(":").map(Number);
+const horaTexto = new Intl.DateTimeFormat("es-CO", { hour: "numeric", minute: "2-digit", timeZone: "UTC" })
+  .format(Date.UTC(2000, 0, 1, horaSorteo, minutoSorteo));
+const conteo = document.querySelector("#conteo");
+const conteoTexto = document.querySelector("#conteo-texto");
+const unidades = {};
+document.querySelectorAll("[data-unidad]").forEach((u) => { unidades[u.dataset.unidad] = u; });
+
+function actualizarConteo() {
+  const ahora = Date.now();
+  const hoy = new Date(ahora + COLOMBIA);
+  let sorteo = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate(), horaSorteo, minutoSorteo) - COLOMBIA;
+  let dia = "hoy";
+  if (ahora >= sorteo + EN_VIVO) {
+    sorteo += 864e5;
+    dia = "mañana";
+  }
+  const falta = sorteo - ahora;
+  conteo.classList.toggle("en-vivo", falta <= 0);
+  if (falta <= 0) {
+    conteoTexto.textContent = "¡Estamos sorteando! Entra al grupo";
+    return;
+  }
+  conteoTexto.textContent = `Sorteo ${dia}, ${horaTexto}`;
+  const segundos = Math.floor(falta / 1000);
+  const dos = (n) => String(n).padStart(2, "0");
+  unidades.h.textContent = dos(Math.floor(segundos / 3600));
+  unidades.m.textContent = dos(Math.floor(segundos / 60) % 60);
+  unidades.s.textContent = dos(segundos % 60);
+}
+actualizarConteo();
+setInterval(actualizarConteo, 1000);
 
 // ---------------------------------------------------------------
 // Tablero de números
@@ -100,6 +156,51 @@ function elegir(numero) {
 }
 
 tablero.addEventListener("change", (e) => elegir(e.target.value));
+
+// Cuando para el segundo rodillo, los rodillos brillan y saltan chispas.
+const cajaRodillos = document.querySelector(".rodillos");
+const COLORES_CHISPA = ["#ffdf85", "#e2ab3f", "#fff6d8", "#c98a1c"];
+
+function celebrar() {
+  cajaRodillos.classList.remove("gana");
+  cajaRodillos.getBoundingClientRect();
+  cajaRodillos.classList.add("gana");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const caja = cajaRodillos.getBoundingClientRect();
+  const x = caja.left + caja.width / 2;
+  const y = caja.top + caja.height / 2;
+  for (let i = 0; i < 48; i++) {
+    const chispa = document.createElement("span");
+    const tamano = 6 + Math.random() * 9;
+    chispa.className = "chispa";
+    Object.assign(chispa.style, {
+      left: `${x - tamano / 2}px`,
+      top: `${y - tamano / 2}px`,
+      width: `${tamano}px`,
+      height: `${tamano}px`,
+      background: COLORES_CHISPA[i % COLORES_CHISPA.length],
+      borderRadius: i % 3 ? "2px" : "50%",
+    });
+    document.body.append(chispa);
+
+    const angulo = Math.random() * Math.PI * 2;
+    const fuerza = 90 + Math.random() * 200;
+    const dx = Math.cos(angulo) * fuerza;
+    const dy = Math.sin(angulo) * fuerza - 60;
+    const giro = Math.random() * 720 - 360;
+    chispa.animate([
+      { transform: "translate(0, 0) scale(0)", opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${giro / 2}deg) scale(1)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx * 1.15}px, ${dy + 150}px) rotate(${giro}deg) scale(.6)`, opacity: 0 },
+    ], { duration: 1000 + Math.random() * 600, easing: "cubic-bezier(.15, .7, .3, 1)" })
+      .finished.then(() => chispa.remove());
+  }
+}
+
+rodillos[1].addEventListener("transitionend", (e) => {
+  if (e.propertyName === "transform") celebrar();
+});
 
 document.querySelector("#azar").addEventListener("click", () => {
   const casilla = casillas[Math.floor(Math.random() * casillas.length)];
