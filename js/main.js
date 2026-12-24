@@ -10,9 +10,15 @@ const REDES = {
   tiktok: "",
 };
 
-// Videos de ganadores, en orden. Ejemplo: "videos/ganador-1.mp4"
+// Videos de ganadores, en orden.
 // Los espacios sin video muestran "Video próximamente".
-const VIDEOS = [];
+const VIDEOS = [
+  "Ganadores/Ganador1.mp4",
+  "Ganadores/Ganador2.mp4",
+  "Ganadores/Ganador3.mp4",
+  "Ganadores/Ganador4.mp4",
+  "Ganadores/Ganador5.mp4",
+];
 
 // Premio del día. DATOS DE EJEMPLO: reemplázalos por los reales.
 // foto: ruta de la imagen, por ejemplo "Images/premio.webp".
@@ -38,7 +44,7 @@ document.querySelectorAll("[data-red]").forEach((boton) => {
 const espacios = document.querySelectorAll(".videos li");
 VIDEOS.slice(0, espacios.length).forEach((ruta, i) => {
   const video = document.createElement("video");
-  video.src = ruta;
+  video.src = `${ruta}#t=0.1`; // en iPhone, muestra el primer cuadro en vez de un recuadro negro
   video.controls = true;
   video.playsInline = true;
   video.preload = "metadata";

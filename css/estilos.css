@@ -312,6 +312,7 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 .ganadores { padding-block: clamp(3rem, 7vw, 5.5rem); background: #8c0c12; }
 .ganadores h2 { color: var(--oro-claro); font-size: clamp(2.6rem, 8vw, 5.5rem); }
 .ganadores p { margin: .5rem 0 2rem; font-size: 1.2rem; }
+.ganadores .autorizacion { max-width: 65ch; margin: -1rem 0 2rem; font-size: 1rem; }
 .videos { display: flex; gap: .75rem; height: 34rem; margin: 0 0 2.5rem; padding: 0; list-style: none; }
 .videos li {
   flex: 1 1 0;
