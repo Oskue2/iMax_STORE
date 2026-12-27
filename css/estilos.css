@@ -144,34 +144,34 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 /* Portada: elegir número */
 .portada {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+  grid-template-columns: minmax(29rem, 1fr) minmax(0, 38rem);
   align-items: center;
   gap: clamp(2rem, 5vw, 4.5rem);
   min-height: calc(100svh - 7.25rem);
-  padding-block: 1.75rem;
+  padding-block: 1.25rem;
 }
-.portada h1 { font-size: clamp(2.7rem, 5.2vw, 4.4rem); }
+.portada h1 { font-size: clamp(2.3rem, 4vw, 3.4rem); }
 .portada h1 span { display: block; color: var(--oro-texto); }
-.apuesta p { max-width: 27rem; margin: 1rem 0 1.5rem; font-size: 1.15rem; color: var(--texto-suave); }
+.apuesta p { max-width: 27rem; margin: .6rem 0 1rem; font-size: 1.15rem; color: var(--texto-suave); }
 .apuesta p.estado { min-height: 3.2em; margin: 1rem 0 0; font-size: .95rem; }
 
 /* Premio de hoy y cuenta regresiva (js/main.js) */
 .premio {
-  display: flex;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  max-width: 30rem;
-  margin-bottom: 1.5rem;
-  padding: .75rem;
-  border: 1px solid var(--linea);
+  gap: .75rem 1.25rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 2px solid var(--oro);
   border-radius: 1.25rem;
   background: linear-gradient(120deg, rgb(226 171 63 / .18), transparent 65%), var(--carbon);
 }
 .premio-foto {
-  flex: none;
+  grid-row: span 2;
   display: grid;
   place-items: center;
-  width: 5.5rem;
+  width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: .9rem;
@@ -179,7 +179,7 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 }
 .premio-foto img { width: 100%; height: 100%; object-fit: cover; }
 .premio-foto svg {
-  width: 2.75rem;
+  width: 50%;
   fill: none;
   stroke: var(--oro-claro);
   stroke-width: 1.6;
@@ -188,28 +188,30 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   animation: bote 2.4s ease-in-out infinite;
 }
 @keyframes bote { 50% { transform: translateY(-4px) rotate(-6deg); } }
-.premio-titulo { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--oro-texto); }
-.premio-nombre { font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
-.conteo { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: .5rem; }
-.reloj { display: flex; gap: .3rem; }
+.premio-titulo { font-size: .9rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--oro-texto); }
+.premio-nombre { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+.conteo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.reloj { display: flex; gap: .4rem; width: 100%; }
 .reloj span {
   display: flex;
+  flex: 1;
   align-items: baseline;
-  gap: .15rem;
-  padding: .1rem .45rem;
+  justify-content: center;
+  gap: .2rem;
+  padding: .2rem .3rem;
   border: 1px solid var(--oro);
   border-radius: .45rem;
   background: linear-gradient(#000, #2b2110 50%, #000);
 }
-.reloj b { min-width: 1.5ch; font: italic 800 1.3rem/1.2 "Kanit", sans-serif; text-align: center; color: var(--oro-claro); }
-.reloj small { font-size: .7rem; color: #bdb39f; }
-.conteo-texto { font-size: .9rem; color: var(--texto-suave); }
+.reloj b { min-width: 1.5ch; font: italic 800 2rem/1.2 "Kanit", sans-serif; text-align: center; color: var(--oro-claro); }
+.reloj small { font-size: .8rem; color: #bdb39f; }
+.conteo-texto { font-size: 1rem; color: var(--texto-suave); }
 .conteo.en-vivo .reloj { display: none; }
-.conteo.en-vivo .conteo-texto { font-size: 1rem; font-weight: 600; color: var(--oro-texto); animation: latido 1.2s ease-in-out infinite; }
+.conteo.en-vivo .conteo-texto { font-size: 1.25rem; font-weight: 600; color: var(--oro-texto); animation: latido 1.2s ease-in-out infinite; }
 @keyframes latido { 50% { opacity: .5; } }
 
-.suerte { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
-.rodillos { display: flex; gap: .5rem; font-size: clamp(6rem, 10vw, 8.5rem); }
+.suerte { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
+.rodillos { display: flex; gap: .5rem; font-size: clamp(6rem, 8vw, 6.75rem); }
 .rodillos div {
   width: .78em;
   height: 1em;
@@ -312,7 +314,7 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 .ganadores { padding-block: clamp(3rem, 7vw, 5.5rem); background: #8c0c12; }
 .ganadores h2 { color: var(--oro-claro); font-size: clamp(2.6rem, 8vw, 5.5rem); }
 .ganadores p { margin: .5rem 0 2rem; font-size: 1.2rem; }
-.ganadores .autorizacion { max-width: 65ch; margin: -1rem 0 2rem; font-size: 1rem; }
+.ganadores .autorizacion { max-width: 75ch; margin: 1.5rem 0 0; font-size: .8rem; line-height: 1.5; color: #d9cdb8; }
 .videos { display: flex; gap: .75rem; height: 34rem; margin: 0 0 2.5rem; padding: 0; list-style: none; }
 .videos li {
   flex: 1 1 0;
@@ -364,9 +366,12 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 /* Botón fijo en celular */
 .barra-movil { display: none; }
 
+@media (max-width: 1100px) {
+  .portada { grid-template-columns: minmax(0, 38rem); justify-content: center; min-height: 0; }
+}
+
 @media (max-width: 860px) {
-  .portada, .hoy .contenedor, .ubicacion { grid-template-columns: minmax(0, 1fr); }
-  .portada { min-height: 0; }
+  .hoy .contenedor, .ubicacion { grid-template-columns: minmax(0, 1fr); }
   .videos { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .75rem; }
   .videos li, .videos li.activo { flex: 0 0 60%; aspect-ratio: 9 / 16; scroll-snap-align: start; }
   .ubicacion iframe { height: 20rem; }
@@ -378,6 +383,13 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   .encabezado img { height: 3.8rem; }
   .menu { gap: clamp(.6rem, 3vw, 1rem); font-size: clamp(.85rem, 4vw, 1rem); }
   .boton-grande { width: 100%; padding-inline: 1rem; font-size: 1.2rem; }
+  .premio { grid-template-columns: 7.5rem minmax(0, 1fr); gap: .9rem 1rem; }
+  .premio-foto { grid-row: auto; }
+  .conteo { grid-column: 1 / -1; }
+  /* El tablero llega casi a los bordes para que las casillas sean fáciles de tocar */
+  .tablero { gap: 2px; margin-inline: calc(6px - var(--margen)); padding: 4px; border-radius: .9rem; }
+  .tablero label { aspect-ratio: 5 / 6; }
+  .tablero span { font-size: 1.1rem; }
   .pie { padding-bottom: 7rem; }
   .barra-movil {
     position: fixed;
@@ -404,8 +416,7 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   .encabezado .contenedor { gap: .6rem; }
   .menu { gap: .5rem; font-size: .8rem; }
   .suerte { gap: .75rem; }
-  .premio { gap: .75rem; }
-  .premio-foto { width: 4.5rem; }
+  .premio { grid-template-columns: 6rem minmax(0, 1fr); gap: .75rem; }
   .suerte .boton { padding-inline: .9rem; }
   .rodillos { font-size: 5.25rem; }
 }
