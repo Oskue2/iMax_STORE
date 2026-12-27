@@ -380,6 +380,44 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 .pie p { margin: 0; color: var(--texto); font-size: 1.2rem; font-weight: 600; }
 .pie .derechos { margin-top: .5rem; color: var(--texto-suave); font-size: 1rem; font-weight: 400; text-wrap: balance; }
 
+/* Ventana con el mensaje para el grupo */
+.aviso {
+  width: min(100% - 2rem, 27rem);
+  padding: 0;
+  border: 2px solid var(--oro);
+  border-radius: 1.25rem;
+  background: var(--carbon);
+  color: var(--texto);
+  text-align: center;
+}
+.aviso[open] { display: grid; gap: .9rem; padding: 1.75rem 1.5rem 1.5rem; }
+.aviso::backdrop { background: rgb(0 0 0 / .75); }
+.aviso h2 { padding-inline: 1.5rem; font-size: 1.7rem; }
+.aviso p { margin: 0; color: var(--texto-suave); }
+.aviso .aviso-mensaje {
+  padding: .8rem 1rem;
+  border-radius: 1rem 1rem .2rem 1rem;
+  background: #075e54;
+  color: #fff;
+  font-size: 1.15rem;
+  text-align: left;
+  user-select: all;
+}
+.aviso small { color: var(--texto-suave); font-size: .85rem; line-height: 1.4; }
+.aviso-cerrar {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* Botón fijo en celular */
 .barra-movil { display: none; }
 

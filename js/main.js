@@ -211,18 +211,50 @@ tablero.addEventListener("pointermove", (e) => {
   tablero.style.setProperty("--y", `${e.clientY - caja.top}px`);
 });
 
-// Los enlaces de grupo de WhatsApp no aceptan texto escrito de antemano,
-// por eso el mensaje se copia al portapapeles.
+// Los enlaces de grupo de WhatsApp no aceptan texto escrito de antemano.
+// Por eso el mensaje se copia y se muestra en una ventana antes de salir.
+const aviso = document.querySelector("#aviso");
+const irGrupo = document.querySelector("#ir-grupo");
+
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    // Navegadores internos, como los de Facebook e Instagram.
+    const campo = document.createElement("textarea");
+    campo.value = texto;
+    campo.readOnly = true;
+    campo.className = "oculto";
+    document.body.append(campo);
+    campo.select();
+    let copiado = false;
+    try { copiado = document.execCommand("copy"); } catch {}
+    campo.remove();
+    return copiado;
+  }
+}
+
 document.querySelectorAll('a[href*="chat.whatsapp.com"]').forEach((enlace) => {
-  enlace.addEventListener("click", () => {
+  if (enlace === irGrupo) return;
+  enlace.addEventListener("click", async (e) => {
     if (!elegido) return;
+    e.preventDefault();
     const mensaje = `Hola, quiero participar con el número ${elegido}`;
-    const falla = () => { estado.textContent = `Escribe en el grupo: "${mensaje}".`; };
-    if (!navigator.clipboard) return falla();
-    navigator.clipboard.writeText(mensaje).then(() => {
-      estado.textContent = `Mensaje copiado: "${mensaje}". Pégalo en el grupo.`;
-    }, falla);
+    const copiado = await copiar(mensaje);
+    document.querySelector("#aviso-titulo").textContent = copiado ? "¡Mensaje copiado!" : "Este es tu mensaje";
+    document.querySelector("#aviso-mensaje").textContent = mensaje;
+    document.querySelector("#aviso-ayuda").textContent = copiado
+      ? "Entra al grupo, mantén presionado el espacio para escribir, toca Pegar y envíalo."
+      : "Entra al grupo, escríbelo tal como aparece aquí y envíalo.";
+    document.querySelector("#enviar-mensaje").href = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+    if (!aviso.open) aviso.showModal();
   });
+});
+
+// Se cierra con la X, al tocar fuera o al salir hacia WhatsApp.
+aviso.addEventListener("click", (e) => {
+  if (e.target === aviso || e.target.closest(".aviso-cerrar, a")) aviso.close();
 });
 
 // ---------------------------------------------------------------
