@@ -403,7 +403,6 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
   text-align: left;
   user-select: all;
 }
-.aviso small { color: var(--texto-suave); font-size: .85rem; line-height: 1.4; }
 .aviso-cerrar {
   position: absolute;
   top: .4rem;

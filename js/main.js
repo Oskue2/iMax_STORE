@@ -247,7 +247,6 @@ document.querySelectorAll('a[href*="chat.whatsapp.com"]').forEach((enlace) => {
     document.querySelector("#aviso-ayuda").textContent = copiado
       ? "Entra al grupo, mantén presionado el espacio para escribir, toca Pegar y envíalo."
       : "Entra al grupo, escríbelo tal como aparece aquí y envíalo.";
-    document.querySelector("#enviar-mensaje").href = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
     if (!aviso.open) aviso.showModal();
   });
 });
