@@ -54,7 +54,6 @@
     <section class="contenedor portada">
       <div class="apuesta">
         <div class="premio">
-          <div class="premio-foto" id="premio-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div>
           <div>
             <div class="premio-titulo">Premio de hoy</div>
             <div class="premio-nombre" id="premio-nombre"></div>
@@ -67,6 +66,11 @@
             </div>
             <div class="conteo-texto" id="conteo-texto"></div>
           </div>
+          <ul class="formas" aria-label="Formas de ganar">
+            <li><span class="posiciones" aria-hidden="true"><i class="si"></i><i class="si"></i><i></i><i></i></span>Dos primeras</li>
+            <li><span class="posiciones" aria-hidden="true"><i></i><i></i><i class="si"></i><i class="si"></i></span>Dos últimas</li>
+            <li><span class="posiciones" aria-hidden="true"><i class="si"></i><i></i><i></i><i class="si"></i></span>Primera y última</li>
+          </ul>
         </div>
         <h1>Elige tu número. <span>Juega hoy.</span></h1>
         <p>Ganas con solo dos cifras. Toca un número en el tablero o deja que la suerte decida.</p>
@@ -194,6 +198,13 @@
             <li><strong>Entra</strong> al grupo de WhatsApp. Tu mensaje ya va copiado.</li>
             <li><strong>Pégalo</strong> en el grupo para pedir tu número.</li>
           </ol>
+          <h3>Tres formas de ganar</h3>
+          <p class="ejemplo-texto">Ganas dinero por cada acierto. Por ejemplo, si la lotería saca el 2566:</p>
+          <ul class="ejemplo">
+            <li><span class="cifras" aria-hidden="true"><b>2</b><b>5</b><i>6</i><i>6</i></span><span>Dos primeras</span><strong>Gana el 25</strong></li>
+            <li><span class="cifras" aria-hidden="true"><i>2</i><i>5</i><b>6</b><b>6</b></span><span>Dos últimas</span><strong>Gana el 66</strong></li>
+            <li><span class="cifras" aria-hidden="true"><b>2</b><i>5</i><i>6</i><b>6</b></span><span>Primera y última</span><strong>Gana el 26</strong></li>
+          </ul>
         </div>
       </div>
     </section>

@@ -20,13 +20,10 @@ const VIDEOS = [
   "Ganadores/Ganador5.mp4",
 ];
 
-// Premio del día. DATOS DE EJEMPLO: reemplázalos por los reales.
-// foto: ruta de la imagen, por ejemplo "Images/premio.webp".
-// Mientras esté vacía se muestra un ícono de regalo.
+// Premio del día. La hora es DE EJEMPLO: reemplázala por la real.
 // hora: hora del sorteo en formato de 24 horas, hora de Colombia.
 const PREMIO = {
-  nombre: "AirPods Pro (2.ª generación)",
-  foto: "",
+  nombre: "Gana dinero de tres formas",
   hora: "20:00",
 };
 
@@ -71,12 +68,6 @@ espacios[2].classList.add("activo");
 // Premio de hoy y cuenta regresiva
 // ---------------------------------------------------------------
 document.querySelector("#premio-nombre").textContent = PREMIO.nombre;
-if (PREMIO.foto) {
-  const foto = new Image();
-  foto.src = PREMIO.foto;
-  foto.alt = PREMIO.nombre;
-  document.querySelector("#premio-foto").replaceChildren(foto);
-}
 
 const COLOMBIA = -5 * 3600e3; // UTC-5 todo el año
 const EN_VIVO = 3600e3; // durante una hora después de la hora se anuncia el sorteo
