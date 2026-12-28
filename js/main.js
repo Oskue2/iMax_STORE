@@ -18,6 +18,8 @@ const VIDEOS = [
   "Ganadores/Ganador3.mp4",
   "Ganadores/Ganador4.mp4",
   "Ganadores/Ganador5.mp4",
+  "Ganadores/Ganador6.mp4",
+  "Ganadores/Ganador7.mp4",
 ];
 
 // Premio del día. La hora es DE EJEMPLO: reemplázala por la real.
@@ -62,7 +64,7 @@ espacios.forEach((panel) => {
   panel.addEventListener("pointerenter", activar);
   panel.addEventListener("focusin", activar);
 });
-espacios[2].classList.add("activo");
+espacios[3].classList.add("activo");
 
 // ---------------------------------------------------------------
 // Premio de hoy y cuenta regresiva
