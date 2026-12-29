@@ -27,7 +27,7 @@ const VIDEOS = [
 // hora: hora del sorteo en formato de 24 horas, hora de Colombia.
 const PREMIO = {
   nombre: "Gana dinero de tres formas",
-  hora: "13:00",
+  hora: "21:20",
 };
 
 // ---------------------------------------------------------------
