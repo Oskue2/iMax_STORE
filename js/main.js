@@ -20,6 +20,7 @@ const VIDEOS = [
   "Ganadores/Ganador5.mp4",
   "Ganadores/Ganador6.mp4",
   "Ganadores/Ganador7.mp4",
+  "Ganadores/Ganador8.mp4",
 ];
 
 // Premio del día. La hora es DE EJEMPLO: reemplázala por la real.
