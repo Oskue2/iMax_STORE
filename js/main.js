@@ -23,11 +23,11 @@ const VIDEOS = [
   "Ganadores/Ganador8.mp4",
 ];
 
-// Premio del día. La hora es DE EJEMPLO: reemplázala por la real.
+// Premio del día. El sorteo se repite todos los días a esta hora hasta que la cambies.
 // hora: hora del sorteo en formato de 24 horas, hora de Colombia.
 const PREMIO = {
   nombre: "Gana dinero de tres formas",
-  hora: "20:00",
+  hora: "13:00",
 };
 
 // ---------------------------------------------------------------
