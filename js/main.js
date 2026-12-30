@@ -23,11 +23,16 @@ const VIDEOS = [
   "Ganadores/Ganador8.mp4",
 ];
 
-// Premio del día. El sorteo se repite todos los días a esta hora hasta que la cambies.
-// hora: hora del sorteo en formato de 24 horas, hora de Colombia.
+// Próximo sorteo. Al terminar no empieza otro: se muestra el mensaje de cierre
+// hasta que pongas una fecha y hora nuevas.
+// fecha: año-mes-día, siempre con dos cifras en mes y día.
+// hora: formato de 24 horas, hora de Colombia.
+// cierre: mensaje que aparece una hora después del sorteo.
 const PREMIO = {
   nombre: "Gana dinero de tres formas",
-  hora: "21:20",
+  fecha: "2026-12-31",
+  hora: "13:00",
+  cierre: "Último sorteo del año finalizado. ¡Pronto anunciaremos el próximo!",
 };
 
 // ---------------------------------------------------------------
@@ -74,9 +79,11 @@ document.querySelector("#premio-nombre").textContent = PREMIO.nombre;
 
 const COLOMBIA = -5 * 3600e3; // UTC-5 todo el año
 const EN_VIVO = 3600e3; // durante una hora después de la hora se anuncia el sorteo
-const [horaSorteo, minutoSorteo] = PREMIO.hora.split(":").map(Number);
-const horaTexto = new Intl.DateTimeFormat("es-CO", { hour: "numeric", minute: "2-digit", timeZone: "UTC" })
-  .format(Date.UTC(2000, 0, 1, horaSorteo, minutoSorteo));
+const SORTEO = Date.parse(`${PREMIO.fecha}T${PREMIO.hora}:00-05:00`);
+const enColombia = (opciones) => new Intl.DateTimeFormat("es-CO", { ...opciones, timeZone: "America/Bogota" }).format(SORTEO || 0);
+const horaTexto = enColombia({ hour: "numeric", minute: "2-digit" });
+const fechaTexto = enColombia({ day: "numeric", month: "long" });
+const diaColombia = (ms) => Math.floor((ms + COLOMBIA) / 864e5);
 const conteo = document.querySelector("#conteo");
 const conteoTexto = document.querySelector("#conteo-texto");
 const unidades = {};
@@ -84,19 +91,20 @@ document.querySelectorAll("[data-unidad]").forEach((u) => { unidades[u.dataset.u
 
 function actualizarConteo() {
   const ahora = Date.now();
-  const hoy = new Date(ahora + COLOMBIA);
-  let sorteo = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate(), horaSorteo, minutoSorteo) - COLOMBIA;
-  let dia = "hoy";
-  if (ahora >= sorteo + EN_VIVO) {
-    sorteo += 864e5;
-    dia = "mañana";
+  const falta = SORTEO - ahora;
+  const cerrado = !(falta > -EN_VIVO); // también si la fecha o la hora están mal escritas
+  conteo.classList.toggle("cerrado", cerrado);
+  conteo.classList.toggle("en-vivo", !cerrado && falta <= 0);
+  if (cerrado) {
+    conteoTexto.textContent = PREMIO.cierre;
+    return;
   }
-  const falta = sorteo - ahora;
-  conteo.classList.toggle("en-vivo", falta <= 0);
   if (falta <= 0) {
     conteoTexto.textContent = "¡Estamos sorteando! Entra al grupo";
     return;
   }
+  const dias = diaColombia(SORTEO) - diaColombia(ahora);
+  const dia = ["hoy", "mañana"][dias] || `el ${fechaTexto}`;
   conteoTexto.textContent = `Sorteo ${dia}, ${horaTexto}`;
   const segundos = Math.floor(falta / 1000);
   const dos = (n) => String(n).padStart(2, "0");

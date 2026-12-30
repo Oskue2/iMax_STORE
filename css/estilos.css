@@ -185,7 +185,8 @@ button.boton { background: none; color: inherit; font-family: inherit; font-size
 .reloj b { min-width: 1.5ch; font: italic 800 2rem/1.2 "Kanit", sans-serif; text-align: center; color: var(--oro-claro); }
 .reloj small { font-size: .8rem; color: #bdb39f; }
 .conteo-texto { font-size: 1rem; color: var(--texto-suave); }
-.conteo.en-vivo .reloj { display: none; }
+.conteo.en-vivo .reloj, .conteo.cerrado .reloj { display: none; }
+.conteo.cerrado .conteo-texto { font-weight: 600; color: var(--oro-texto); }
 .conteo.en-vivo .conteo-texto { font-size: 1.25rem; font-weight: 600; color: var(--oro-texto); animation: latido 1.2s ease-in-out infinite; }
 @keyframes latido { 50% { opacity: .5; } }
 
